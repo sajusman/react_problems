@@ -1,1 +1,1 @@
-export * from "./useUpdateEffect";
+export * as customHooks from "./useCustomHooks";
