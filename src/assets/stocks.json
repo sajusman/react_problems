@@ -1,0 +1,14 @@
+[
+  { "id": 1, "name": "Apple", "symbol": "AAPL", "price": 189.12, "change": 1.25 },
+  { "id": 2, "name": "Tesla", "symbol": "TSLA", "price": 254.33, "change": -2.14 },
+  { "id": 3, "name": "Microsoft", "symbol": "MSFT", "price": 421.05, "change": 0.78 },
+  { "id": 4, "name": "Alphabet", "symbol": "GOOGL", "price": 168.42, "change": 0.32 },
+  { "id": 5, "name": "Amazon", "symbol": "AMZN", "price": 187.91, "change": -0.55 },
+  { "id": 6, "name": "Meta", "symbol": "META", "price": 502.18, "change": 2.04 },
+  { "id": 7, "name": "Nvidia", "symbol": "NVDA", "price": 117.6, "change": 3.41 },
+  { "id": 8, "name": "Netflix", "symbol": "NFLX", "price": 678.5, "change": -1.12 },
+  { "id": 9, "name": "AMD", "symbol": "AMD", "price": 158.27, "change": 1.88 },
+  { "id": 10, "name": "Intel", "symbol": "INTC", "price": 31.04, "change": -0.92 },
+  { "id": 11, "name": "Salesforce", "symbol": "CRM", "price": 268.77, "change": 0.61 },
+  { "id": 12, "name": "Adobe", "symbol": "ADBE", "price": 524.36, "change": -0.18 }
+]
