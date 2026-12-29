@@ -1,30 +1,45 @@
-# React + TypeScript + Vite
+# React Problems & Internals
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A clean, runnable playground of React fundamentals rebuilt from scratch and practical frontend engineering exercises.
 
-Currently, two official plugins are available:
+## Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The codebase is organized into two clear hierarchies:
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+```text
+src/
+├── react-internals/                     # Hierarchy 1: React primitives from scratch
+│   ├── hooks/
+│   │   ├── depsEqual.ts                 # Object.is shallow dependency comparison
+│   │   ├── useEffect.ts                 # useEffect built without React's useEffect
+│   │   ├── useMemo.ts                   # useMemo built on useRef
+│   │   ├── useCallback.ts               # useCallback built on useMemo
+│   │   └── index.ts
+│   └── CustomHooksDemo.tsx              # Interactive playground with live execution log
+└── problems/                            # Hierarchy 2: Frontend problems
+    ├── interactive-shape-grid/          # Sequential matrix selection & FIFO unwind
+    ├── live-stock-ticker/               # Per-row Zustand selector optimization
+    ├── file-explorer/                   # Recursive directory tree
+    ├── undo-redo-canvas/                # Immutable undo/redo history stacks
+    └── binary-search-tree/              # Recursive BST insertion visualizer
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+## Write-Ups
+
+| Topic | Hierarchy | Tags | Source | Blog Post |
+| --- | --- | --- | --- | --- |
+| Custom `useEffect` From Scratch | React Internals | `React Basics`, `Hooks` | [`useEffect.ts`](src/react-internals/hooks/useEffect.ts) | [Building useEffect without using useEffect](https://usmansajjad.com/blog/building-useeffect-without-useeffect) |
+| Interactive Shape Grid | Problems | `React`, `State Management`, `Data Structures` | [`InteractiveShapeGrid.tsx`](src/problems/interactive-shape-grid/InteractiveShapeGrid.tsx) | [Solving the interactive shape grid problem in React](https://usmansajjad.com/blog/interactive-shape-grid-in-react) |
+
+## Running Locally
+
+```bash
+npm install
+npm run dev
+```
+
+## Scripts
+
+- `npm run dev`: Start the Vite dev server with Tailwind CSS via PostCSS.
+- `npm run build`: Typecheck with `tsc` and produce a production bundle.
+- `npm run lint`: Run ESLint with strict zero-warning enforcement.

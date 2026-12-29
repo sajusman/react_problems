@@ -1,17 +1,17 @@
 import { create } from "zustand";
-import { TStock } from "./stocks.type";
+import type { StockQuote } from "./stocks.types";
 
-type StocksState = {
-  bySymbol: Record<string, TStock>;
+interface StocksState {
+  bySymbol: Record<string, StockQuote>;
   order: string[];
   isLoading: boolean;
   error: string | null;
 
-  hydrate: (stocks: TStock[]) => void;
-  applyTick: (stock: TStock) => void;
+  hydrate: (stocks: StockQuote[]) => void;
+  applyTick: (stock: StockQuote) => void;
   setLoading: (isLoading: boolean) => void;
   setError: (error: string | null) => void;
-};
+}
 
 export const useStocksStore = create<StocksState>((set) => ({
   bySymbol: {},
@@ -25,8 +25,8 @@ export const useStocksStore = create<StocksState>((set) => ({
       order: stocks.map((s) => s.symbol),
     })),
 
-  // Replace the entry by symbol so unchanged rows keep their reference
-  // and per-row selectors bail out of re-rendering.
+  // Replace only the ticked symbol so unchanged rows preserve reference
+  // equality and per-row selectors bail out of re-rendering.
   applyTick: (stock) =>
     set((state) => ({
       bySymbol: { ...state.bySymbol, [stock.symbol]: stock },
