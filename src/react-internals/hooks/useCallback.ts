@@ -1,14 +1,23 @@
-import type { DependencyList } from "react";
-import { useMemo } from "./useMemo";
+import { useRef, type DependencyList } from "react";
+import { depsEqual } from "./depsEqual";
 
 /**
- * Custom `useCallback` is a thin wrapper over `useMemo` that memoizes the
- * function reference itself instead of calling it.
+ * Custom `useCallback` built directly on `useRef`.
+ * Preserves the exact same function reference across renders until a dependency
+ * changes under `Object.is`.
  */
 export function useCallback<T extends (...args: never[]) => unknown>(
   fn: T,
   deps: DependencyList,
 ): T {
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  return useMemo(() => fn, deps);
+  const slot = useRef<{ deps: DependencyList; fn: T } | null>(null);
+
+  if (slot.current === null || !depsEqual(slot.current.deps, deps)) {
+    slot.current = {
+      deps: [...deps],
+      fn,
+    };
+  }
+
+  return slot.current.fn;
 }

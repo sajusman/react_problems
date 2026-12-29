@@ -13,7 +13,7 @@ src/
 │   │   ├── depsEqual.ts                 # Object.is shallow dependency comparison
 │   │   ├── useEffect.ts                 # useEffect built without React's useEffect
 │   │   ├── useMemo.ts                   # useMemo built on useRef
-│   │   ├── useCallback.ts               # useCallback built on useMemo
+│   │   ├── useCallback.ts               # useCallback built on useRef
 │   │   └── index.ts
 │   └── CustomHooksDemo.tsx              # Interactive playground with live execution log
 └── problems/                            # Hierarchy 2: Frontend problems
@@ -29,6 +29,7 @@ src/
 | Topic | Hierarchy | Tags | Source | Blog Post |
 | --- | --- | --- | --- | --- |
 | Custom `useEffect` From Scratch | React Internals | `React Basics`, `Hooks` | [`useEffect.ts`](src/react-internals/hooks/useEffect.ts) | [Building useEffect without using useEffect](https://usmansajjad.com/blog/building-useeffect-without-useeffect) |
+| Custom `useCallback` From Scratch | React Internals | `React Basics`, `Hooks` | [`useCallback.ts`](src/react-internals/hooks/useCallback.ts) | [Building useCallback without using useCallback](https://usmansajjad.com/blog/building-usecallback-without-usecallback) |
 | Interactive Shape Grid | Problems | `React`, `State Management`, `Data Structures` | [`InteractiveShapeGrid.tsx`](src/problems/interactive-shape-grid/InteractiveShapeGrid.tsx) | [Solving the interactive shape grid problem in React](https://usmansajjad.com/blog/interactive-shape-grid-in-react) |
 
 ## Running Locally
