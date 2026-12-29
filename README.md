@@ -30,6 +30,7 @@ src/
 | --- | --- | --- | --- | --- |
 | Custom `useEffect` From Scratch | React Internals | `React Basics`, `Hooks` | [`useEffect.ts`](src/react-internals/hooks/useEffect.ts) | [Building useEffect without using useEffect](https://usmansajjad.com/blog/building-useeffect-without-useeffect) |
 | Custom `useCallback` From Scratch | React Internals | `React Basics`, `Hooks` | [`useCallback.ts`](src/react-internals/hooks/useCallback.ts) | [Building useCallback without using useCallback](https://usmansajjad.com/blog/building-usecallback-without-usecallback) |
+| Custom `useMemo` From Scratch | React Internals | `React Basics`, `Hooks` | [`useMemo.ts`](src/react-internals/hooks/useMemo.ts) | [Building useMemo without using useMemo](https://usmansajjad.com/blog/building-usememo-without-usememo) |
 | Interactive Shape Grid | Problems | `React`, `State Management`, `Data Structures` | [`InteractiveShapeGrid.tsx`](src/problems/interactive-shape-grid/InteractiveShapeGrid.tsx) | [Solving the interactive shape grid problem in React](https://usmansajjad.com/blog/interactive-shape-grid-in-react) |
 
 ## Running Locally
